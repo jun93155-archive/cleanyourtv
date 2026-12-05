@@ -240,7 +240,9 @@ public class HomeKeyService extends AccessibilityService {
     }
 
     private void openHome() {
-        startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setPackage(getPackageName())
+        // Formovie's IQY firmware filters non-system apps from every HOME request, even package-scoped ones.
+        // Open our own activity explicitly so the accessibility redirect can still reach the launcher.
+        startActivity(new Intent(this, MainActivity.class).setAction(Intent.ACTION_MAIN)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED));
     }
 
